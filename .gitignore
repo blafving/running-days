@@ -1,0 +1,10 @@
+# Build output
+bin/
+gen/
+*.prg
+*.prg.debug.xml
+*.iq
+
+# Signing key: keep it secret and back it up. Losing it means you can't update a published app.
+*.der
+*.pem

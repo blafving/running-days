@@ -1,0 +1,4 @@
+<!-- Images. The compiler converts PNGs to the watch's format at build time. -->
+<resources>
+    <bitmap id="LauncherIcon" filename="launcher_icon.png"/>
+</resources>
