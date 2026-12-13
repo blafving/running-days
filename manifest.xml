@@ -1,0 +1,48 @@
+<?xml version="1.0"?>
+<!--
+  manifest.xml: tells the compiler and the watch WHAT this app is.
+  The SDK's VS Code extension also has a GUI editor for this file.
+-->
+<iq:manifest version="3" xmlns:iq="http://www.garmin.com/xml/connectiq">
+    <!--
+      id:           unique 32-hex-digit app ID (a UUID without dashes). Never change it once
+                    installed: the watch uses it to keep the app's stored settings.
+      type:         "widget" = glance-list entry + full view when opened (decision A).
+      entry:        the Monkey C class that starts the app (source/RunningDaysApp.mc).
+      name / launcherIcon: "@Strings..." and "@Drawables..." point into resources/.
+      minApiLevel:  3.2.0 is the first API with Toybox.Weather, which we use for location.
+                    The Venu 3 is on API 5.x, so this only matters if we add older devices.
+    -->
+    <iq:application
+        id="cae78559d124420cab9fbb6d3d32eff3"
+        type="widget"
+        name="@Strings.AppName"
+        entry="RunningDaysApp"
+        launcherIcon="@Drawables.LauncherIcon"
+        minApiLevel="3.2.0">
+
+        <!-- Devices to build for. Each needs its device files installed via the SDK Manager. -->
+        <iq:products>
+            <iq:product id="venu3"/>
+        </iq:products>
+
+        <!--
+          Permissions: the app crashes if it calls an API module it didn't declare.
+          Communications = makeWebRequest (Open-Meteo, through the phone).
+          Positioning    = GPS fallback when the weather service has no location.
+          Background     = the 2-hourly forecast refresh that keeps the glance current.
+        -->
+        <iq:permissions>
+            <iq:uses-permission id="Communications"/>
+            <iq:uses-permission id="Positioning"/>
+            <iq:uses-permission id="Background"/>
+        </iq:permissions>
+
+        <iq:languages>
+            <iq:language>eng</iq:language>
+        </iq:languages>
+
+        <!-- Barrels are Monkey C libraries. We use none. -->
+        <iq:barrels/>
+    </iq:application>
+</iq:manifest>

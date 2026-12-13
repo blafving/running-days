@@ -1,0 +1,4 @@
+<!-- Text shown to the user. In code: WatchUi.loadResource(Rez.Strings.AppName) -->
+<resources>
+    <string id="AppName">Running Days</string>
+</resources>

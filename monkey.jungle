@@ -1,0 +1,9 @@
+# monkey.jungle: build configuration (tells the compiler WHERE things are).
+# These first lines repeat the defaults, written out so you can see them.
+project.manifest = manifest.xml
+
+# "base" applies to every device. You can override per device, for example
+#   venu3.resourcePath = $(base.resourcePath);resources-venu3
+# which is how apps ship different layouts for different screen sizes.
+base.sourcePath = source
+base.resourcePath = resources
