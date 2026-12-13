@@ -1,37 +1,61 @@
 // RunningDaysApp.mc: the entry point named in manifest.xml (entry="RunningDaysApp").
 // The system creates ONE instance of this class and calls these methods.
+// The same class is also loaded for the glance and for the background refresh, so it is
+// annotated (:background) and must not touch anything heavy when created.
 
-// "import" brings a Toybox module's names into scope, so we can write
-// AppBase instead of Toybox.Application.AppBase.
 import Toybox.Application;
+import Toybox.Background;
 import Toybox.Lang;
+import Toybox.System;
+import Toybox.Time;
 import Toybox.WatchUi;
 
+(:background)
 class RunningDaysApp extends Application.AppBase {
 
-    // Constructor. In Monkey C you must call the parent's initialize() yourself.
+    const REFRESH = 2 * 3600;   // background refresh interval, seconds
+
     function initialize() {
         AppBase.initialize();
     }
 
-    // Called when the app starts and stops. `state` is mostly unused for widgets.
-    // "as Dictionary?" is an optional type annotation; "?" means "may be null".
     function onStart(state as Dictionary?) as Void {
     }
 
     function onStop(state as Dictionary?) as Void {
     }
 
-    // Full-screen view, shown when you tap the glance. Returns [view] or [view, input delegate].
+    // Full-screen view, shown when you tap the glance.
     function getInitialView() as [Views] or [Views, InputDelegates] {
-        return [new RunningDaysView()];
+        scheduleRefresh();
+        return [new RunningDaysView(), new RunningDaysDelegate()];
     }
 
-    // The one-line glance in the widget loop.
-    // (:glance) is an annotation: it tells the compiler this code must also be loaded
-    // into the much smaller glance memory budget. Anything the glance touches needs it.
     (:glance)
     function getGlanceView() as [GlanceView] or [GlanceView, GlanceViewDelegate] or Null {
+        scheduleRefresh();
         return [new RunningDaysGlanceView()];
+    }
+
+    // The code that runs in the background process.
+    function getServiceDelegate() as [System.ServiceDelegate] {
+        return [new RunningDaysServiceDelegate()];
+    }
+
+    // A background fetch finished: redraw whatever is showing.
+    function onBackgroundData(data as Application.PersistableType) as Void {
+        WatchUi.requestUpdate();
+    }
+
+    // Settings changed (on the watch or, if published, in the phone app).
+    function onSettingsChanged() as Void {
+        WatchUi.requestUpdate();
+    }
+
+    (:glance)
+    function scheduleRefresh() as Void {
+        if (Background.getTemporalEventRegisteredTime() == null) {
+            Background.registerForTemporalEvent(new Time.Duration(REFRESH));
+        }
     }
 }

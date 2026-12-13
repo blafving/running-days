@@ -17,5 +17,7 @@
         <!-- Only look for windows between these hours (24h clock), so 3am doesn't count -->
         <property id="EarliestHour" type="number">5</property>
         <property id="LatestHour" type="number">21</property>
+        <!-- false = skip hours with a 50%+ chance of rain or snow -->
+        <property id="RunInRain" type="boolean">false</property>
     </properties>
 </resources>

@@ -8,3 +8,4 @@ gen/
 # Signing key: keep it secret and back it up. Losing it means you can't update a published app.
 *.der
 *.pem
+.DS_Store

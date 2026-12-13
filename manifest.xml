@@ -30,11 +30,12 @@
           Permissions: the app crashes if it calls an API module it didn't declare.
           Communications = makeWebRequest (Open-Meteo, through the phone).
           Positioning    = GPS fallback when the weather service has no location.
-          Background     = add later for the periodic glance refresh.
+          Background     = the 2-hourly forecast refresh that keeps the glance current.
         -->
         <iq:permissions>
             <iq:uses-permission id="Communications"/>
             <iq:uses-permission id="Positioning"/>
+            <iq:uses-permission id="Background"/>
         </iq:permissions>
 
         <iq:languages>
